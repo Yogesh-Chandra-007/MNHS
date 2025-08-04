@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | Hope Fund</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <!-- Splash Animation -->
+  <div id="splash" role="dialog" aria-modal="true">
+    <div class="splash-content">
+      <div class="splash-texts">
+        <h1 class="splash-line" id="splashLine1">"Together, we rise by lifting each other."</h1>
+        <h2 class="splash-line" id="splashLine2">Even a small act of kindness creates ripples of hope.</h2>
+        <h3 class="splash-line" id="splashLine3">Be the difference, inspire a miracle today.</h3>
+      </div>
+      <div class="splash-progress" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Background Video and Overlay -->
+  <div class="video-overlay"></div>
+  <video autoplay muted loop playsinline id="bg-video" tabindex="-1">
+    <source src="mm (2).mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Animated Header Quote (no highlight) -->
+  <div class="header-quote" aria-live="polite" aria-atomic="true" role="region">
+    <span class="animated-quote" id="animatedQuote"></span>
+  </div>
+
+  <!-- Login Form -->
+  <main class="form-container" id="login-form" tabindex="-1" aria-labelledby="loginTitle" aria-describedby="loginDesc">
+    <header class="form-header">
+      <h2 class="form-title" id="loginTitle">Welcome Back</h2>
+      <p class="form-subtitle" id="loginDesc">Login to continue making a difference</p>
+      <div class="form-note">Your compassion fuels change. Thank you for being hope.</div>
+    </header>
+
+    <form action="#" method="POST" id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="username" class="sr-only">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Username"
+          required
+          autocomplete="username"
+        />
+        <span class="input-icon" aria-hidden="true">
+          <i class="fas fa-user"></i>
+        </span>
+      </div>
+      <div class="input-group password-group">
+        <label for="password" class="sr-only">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+          required
+          autocomplete="current-password"
+        />
+        <span class="input-icon" aria-hidden="true">
+          <i class="fas fa-lock"></i>
+        </span>
+        <button
+          type="button"
+          class="toggle-password"
+          aria-label="Show password"
+          aria-pressed="false"
+        >
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+      <div class="login-options">
+        <label class="remember-me">
+          <input type="checkbox" name="remember" /> Remember Me
+        </label>
+        <a href="#" class="forgot-pass">Forgot Password?</a>
+      </div>
+
+      <div class="form-message" id="formMessage" role="alert" aria-live="assertive"></div>
+      <button type="submit" class="login-btn" id="loginButton" aria-live="polite" aria-busy="false">
+        <span class="btn-text">Login</span>
+        <span class="btn-icon" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+        <span class="btn-spinner hidden" aria-hidden="true"><i class="fas fa-spinner fa-spin"></i></span>
+      </button>
+      <p class="form-footer">
+        Don't have an account?
+        <a href="signup.html" class="signup-link">Sign up</a>
+      </p>
+    </form>
+    <!-- Social Logins positioned at bottom for space balance -->
+    <div class="social-login">
+      <button type="button" class="social-btn google" aria-label="Continue with Google">
+        <i class="fab fa-google" aria-hidden="true"></i> Continue with Google
+      </button>
+      <button type="button" class="social-btn facebook" aria-label="Continue with Facebook">
+        <i class="fab fa-facebook-f" aria-hidden="true"></i> Continue with Facebook
+      </button>
+    </div>
+  </main>
+
+ <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced splash animation with requestAnimationFrame
+    const splashLines = [
+      document.getElementById('splashLine1'),
+      document.getElementById('splashLine2'),
+      document.getElementById('splashLine3')
+    ];
+    const splashProgress = document.querySelector('.splash-progress');
+    
+    let startTime = null;
+    function fadeIn(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / 300, 1);
+      
+      if (progress < 0.33) {
+        splashLines[0].style.opacity = progress * 3;
+      } else if (progress < 0.66) {
+        splashLines[0].style.opacity = 1;
+        splashLines[1].style.opacity = (progress - 0.33) * 3;
+      } else {
+        splashLines[0].style.opacity = 1;
+        splashLines[1].style.opacity = 1;
+        splashLines[2].style.opacity = (progress - 0.66) * 3;
+      }
+      
+      splashProgress.style.width = `${progress * 100}%`;
+      
+      if (progress < 1) {
+        requestAnimationFrame(fadeIn);
+      } else {
+        setTimeout(() => {
+          const splash = document.getElementById('splash');
+          splash.style.transition = 'opacity 0.7s ease-out';
+          splash.style.opacity = 0;
+          splash.style.pointerEvents = 'none';
+          setTimeout(() => {
+            splash.style.display = 'none';
+            animateQuote();
+            animateForm();
+          }, 700);
+        }, 500);
+      }
+    }
+    requestAnimationFrame(fadeIn);
+
+    // Smoother typing effect with character randomization
+    function animateQuote() {
+      const quote = 'Every drop of kindness creates an ocean of change.';
+      const element = document.getElementById('animatedQuote');
+      let i = 0;
+      element.textContent = '';
+      
+      function typeChar() {
+        if (i < quote.length) {
+          // Add slight randomization to typing speed
+          const speed = 38 + (Math.random() * 20 - 10);
+          element.textContent += quote[i];
+          i++;
+          setTimeout(typeChar, speed);
+        }
+      }
+      typeChar();
+    }
+
+    // Enhanced form animation with staggered delays
+    function animateForm() {
+      const formContainer = document.querySelector('.form-container');
+      formContainer.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+      formContainer.style.opacity = '1';
+      formContainer.style.transform = 'translateY(0)';
+      
+      const formEls = document.querySelectorAll('.form-header, .input-group, .login-options, .login-btn, .form-footer, .social-login');
+      formEls.forEach((el, idx) => {
+        el.style.transition = `opacity 0.4s ease-out ${0.1 * idx}s, transform 0.4s ease-out ${0.1 * idx}s`;
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 100 * idx);
+      });
+    }
+
+    // Improved password toggle with transition
+    const togglePasswordBtn = document.querySelector('.toggle-password');
+    if (togglePasswordBtn) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const passwordInput = document.getElementById('password');
+        const icon = togglePasswordBtn.querySelector('i');
+        const isPressed = togglePasswordBtn.getAttribute('aria-pressed') === 'true';
+        
+        icon.style.transition = 'transform 0.2s ease';
+        icon.style.transform = 'scale(0.8)';
+        
+        setTimeout(() => {
+          if (!isPressed) {
+            passwordInput.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+            togglePasswordBtn.setAttribute('aria-label', 'Hide password');
+            togglePasswordBtn.setAttribute('aria-pressed', 'true');
+          } else {
+            passwordInput.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+            togglePasswordBtn.setAttribute('aria-label', 'Show password');
+            togglePasswordBtn.setAttribute('aria-pressed', 'false');
+          }
+          icon.style.transform = 'scale(1)';
+        }, 100);
+      });
+    }
+
+    // Enhanced form submission with better feedback
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+      const loginButton = document.getElementById('loginButton');
+      const formMessage = document.getElementById('formMessage');
+      
+      loginForm.addEventListener('submit', e => {
+        e.preventDefault();
+        formMessage.textContent = '';
+        formMessage.style.color = '';
+        loginButton.classList.add('loading');
+        loginButton.setAttribute('aria-busy', 'true');
+        
+        // Simulate network request with proper error handling
+        setTimeout(() => {
+          const username = loginForm.username.value.trim();
+          const password = loginForm.password.value.trim();
+          
+          if (username && password) {
+            formMessage.style.transition = 'color 0.3s ease';
+            formMessage.textContent = 'Login successful! Redirecting...';
+            formMessage.style.color = 'var(--success-color)';
+            
+            // Add loading completion animation
+            loginButton.style.transition = 'all 0.4s ease';
+            loginButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              loginButton.style.transform = 'scale(1)';
+              setTimeout(() => {
+                window.location.href = 'dashboard.html';
+              }, 500);
+            }, 400);
+          } else {
+            formMessage.style.transition = 'color 0.3s ease';
+            formMessage.textContent = 'Please fill in all fields.';
+            formMessage.style.color = 'var(--error-color)';
+            
+            // Shake animation for error state
+            loginForm.style.transition = 'transform 0.3s ease';
+            loginForm.style.transform = 'translateX(5px)';
+            setTimeout(() => {
+              loginForm.style.transform = 'translateX(-5px)';
+              setTimeout(() => {
+                loginForm.style.transform = 'translateX(0)';
+                loginButton.classList.remove('loading');
+                loginButton.setAttribute('aria-busy', 'false');
+                if (!username) loginForm.username.focus();
+                else loginForm.password.focus();
+              }, 100);
+            }, 100);
+          }
+        }, 1000);
+      });
+    }
+  });
+</script>
+</body>
+</html>

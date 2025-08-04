@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intern Performance Dashboard</title>
+  <link rel="stylesheet" href="dash.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body>
+  <!-- About Me Button at Top Right -->
+  <a href="about.html" 
+     style="
+       position: fixed;
+       top: 20px;
+       right: 20px;
+       padding: 10px 18px;
+       background-color: var(--accent-color);
+       color: white;
+       font-weight: 600;
+       border-radius: 12px;
+       text-decoration: none;
+       box-shadow: 0 4px 12px rgba(72, 149, 239, 0.6);
+       transition: background-color 0.3s ease;
+       z-index: 1000;"
+     onmouseover="this.style.backgroundColor='#3a7be0'"
+     onmouseout="this.style.backgroundColor='var(--accent-color)'">
+    About Me
+  </a>
+
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop id="dashboardVideo">
+      <source src="mm (2).mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <main class="container">
+    <header class="dashboard-header">
+      <h1>Intern Performance Dashboard</h1>
+    </header>
+
+    <section class="user-section">
+      <label for="userSelect" class="user-select-label">
+        <i class="fas fa-user-graduate"></i> Select Intern
+      </label>
+      <div class="user-select-container">
+        <select id="userSelect" class="user-select" aria-label="Select an intern"></select>
+        <div class="select-icon">
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" aria-live="polite">
+      <h2 class="visually-hidden">Intern Information</h2>
+      <ul class="info-list">
+        <li class="info-item">
+          <strong><i class="fas fa-id-card"></i> Name:</strong>
+          <span id="name" class="info-value">--</span>
+        </li>
+        <li class="info-item">
+          <strong><i class="fas fa-qrcode"></i> Referral Code:</strong>
+          <span id="referralCode" class="info-value">--</span>
+        </li>
+        <li class="info-item">
+          <strong><i class="fas fa-rupee-sign"></i> Total Donations Raised:</strong>
+          <span id="donations" class="info-value">--</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rewards-section">
+      <h2><i class="fas fa-trophy"></i> Rewards</h2>
+      <ul class="rewards-list">
+        <li class="reward-item" id="bronzeReward">
+          <div class="reward-icon"><i class="fas fa-award"></i></div>
+          <div class="reward-content">
+            <span class="reward-amount">₹1000</span>
+            <span class="reward-description">Bronze Badge</span>
+          </div>
+          <span class="reward-badge">Locked</span>
+        </li>
+        <li class="reward-item" id="silverReward">
+          <div class="reward-icon"><i class="fas fa-award"></i></div>
+          <div class="reward-content">
+            <span class="reward-amount">₹3000</span>
+            <span class="reward-description">Silver Badge</span>
+          </div>
+          <span class="reward-badge">Locked</span>
+        </li>
+        <li class="reward-item" id="goldReward">
+          <div class="reward-icon"><i class="fas fa-award"></i></div>
+          <div class="reward-content">
+            <span class="reward-amount">₹5000</span>
+            <span class="reward-description">Gold Badge</span>
+          </div>
+          <span class="reward-badge">Locked</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>
+        © 2023 Intern Performance Dashboard | Last updated:
+        <span id="lastUpdated">--</span>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const users = [
+        { name: "Santosh", referralCode: "santosh2025", donationsRaised: 5000 },
+        { name: "Anaya", referralCode: "anaya2025", donationsRaised: 7500 },
+        { name: "Ravi", referralCode: "ravi2025", donationsRaised: 3200 },
+      ];
+
+      const userSelect = document.getElementById("userSelect");
+      const nameField = document.getElementById("name");
+      const referralField = document.getElementById("referralCode");
+      const donationField = document.getElementById("donations");
+      const video = document.getElementById("dashboardVideo");
+      const bronzeReward = document.getElementById("bronzeReward");
+      const silverReward = document.getElementById("silverReward");
+      const goldReward = document.getElementById("goldReward");
+      const lastUpdated = document.getElementById("lastUpdated");
+
+      let currentUserIndex = 0;
+
+      function init() {
+        setLastUpdatedDate();
+        setupVideoBackground();
+        populateUserDropdown();
+        displayUser(currentUserIndex);
+        setupEventListeners();
+        document.body.classList.add("loaded");
+      }
+
+      function setLastUpdatedDate() {
+        if (!lastUpdated) return;
+        lastUpdated.textContent = new Date().toLocaleDateString("en-US", {
+          year: "numeric", month: "long", day: "numeric",
+        });
+      }
+
+      function setupVideoBackground() {
+        if (!video) return;
+        video.playsInline = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            video.parentElement.style.background =
+              "linear-gradient(135deg, #3a4ca1 0%, #1a237e 100%)";
+          });
+        }
+      }
+
+      function populateUserDropdown() {
+        userSelect.innerHTML = "";
+        users.forEach((user, index) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.textContent = user.name;
+          if (user.donationsRaised >= 5000) {
+            option.textContent += " 🏆";
+          } else if (user.donationsRaised >= 3000) {
+            option.textContent += " 🥈";
+          } else if (user.donationsRaised >= 1000) {
+            option.textContent += " 🥉";
+          }
+          userSelect.appendChild(option);
+        });
+      }
+
+      function displayUser(index) {
+        if (index < 0 || index >= users.length) return;
+        currentUserIndex = index;
+        const user = users[index];
+        if (nameField) nameField.textContent = user.name || "";
+        if (referralField) referralField.textContent = user.referralCode || "";
+        if (donationField)
+          donationField.textContent = formatCurrency(user.donationsRaised || 0);
+        highlightAchievedRewards(user.donationsRaised || 0);
+        userSelect.selectedIndex = index;
+      }
+
+      function formatCurrency(amount) {
+        return (
+          "₹" +
+          new Intl.NumberFormat("en-IN", {
+            maximumFractionDigits: 0,
+          }).format(amount)
+        );
+      }
+
+      function highlightAchievedRewards(amount) {
+        const rewardThresholds = [1000, 3000, 5000];
+        const rewardElements = [bronzeReward, silverReward, goldReward];
+        const badgeTexts = ["Bronze", "Silver", "Gold"];
+        rewardElements.forEach((item, index) => {
+          if (!item) return;
+          const achieved = amount >= rewardThresholds[index];
+          item.classList.toggle("achieved", achieved);
+          const badge = item.querySelector(".reward-badge");
+          if (badge)
+            badge.textContent = achieved
+              ? `Unlocked! (${badgeTexts[index]})`
+              : "Locked";
+          if (achieved) {
+            item.classList.add("pulse");
+            setTimeout(() => item.classList.remove("pulse"), 2000);
+          }
+        });
+      }
+
+      function setupEventListeners() {
+        userSelect.addEventListener("change", function () {
+          const idx = parseInt(this.value, 10);
+          if (!isNaN(idx)) displayUser(idx);
+        });
+        userSelect.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowUp" && currentUserIndex > 0) {
+            e.preventDefault();
+            displayUser(currentUserIndex - 1);
+          } else if (
+            e.key === "ArrowDown" &&
+            currentUserIndex < users.length - 1
+          ) {
+            e.preventDefault();
+            displayUser(currentUserIndex + 1);
+          }
+        });
+        window.addEventListener(
+          "resize",
+          debounce(() => {
+            if (video) {
+              video.style.width = "";
+              video.style.height = "";
+            }
+          }, 250)
+        );
+      }
+
+      function debounce(func, wait) {
+        let timeout;
+        return function () {
+          const context = this,
+            args = arguments;
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(context, args), wait);
+        };
+      }
+
+      function showError(message) {
+        const errorElement = document.createElement("div");
+        errorElement.className = "error-message";
+        errorElement.textContent = message;
+        document.body.prepend(errorElement);
+        setTimeout(() => {
+          errorElement.classList.add("fade-out");
+          setTimeout(() => errorElement.remove(), 500);
+        }, 5000);
+      }
+
+      init();
+    });
+  </script>
+</body>
+</html>

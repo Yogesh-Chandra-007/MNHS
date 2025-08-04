@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNH.SANTOSH | Hacker Profile</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Share Tech Mono', monospace;
+      background-color: #000;
+      color: #0f0;
+      height: 100vh;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+    
+#video-background {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  opacity: 0.6; /* Increased opacity for clarity */
+  object-fit: cover;
+  filter: brightness(0.9) saturate(1.1); /* Slightly brighten and saturate for sharper look */
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.15) 0%, rgba(4, 4, 9, 0.2) 100%);
+  pointer-events: none;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+    
+    .profile-card {
+      width: 350px;
+      height: 500px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #0f0;
+      border-radius: 10px;
+      padding: 30px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5),
+                  inset 0 0 20px rgba(0, 255, 0, 0.3);
+      overflow: hidden;
+    }
+    
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+          transparent,
+          rgba(0, 255, 0, 0.1),
+          transparent
+      );
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes shine {
+      0% { left: -50%; }
+      100% { left: 150%; }
+    }
+    
+    .profile-card:hover {
+      transform: rotateY(10deg) rotateX(10deg) translateZ(20px);
+    }
+    
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .profile-header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+      text-shadow: 0 0 10px #0f0;
+    }
+    
+    .profile-header p {
+      font-size: 16px;
+      color: #0f0;
+    }
+    
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid #0f0;
+      margin: 0 auto 20px;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      color: #0f0;
+      font-size: 40px;
+      user-select: none;
+    }
+    
+    .profile-details {
+      margin-bottom: 30px;
+    }
+    
+    .detail-item {
+      margin-bottom: 15px;
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .detail-item::before {
+      content: '>';
+      position: absolute;
+      left: 10px;
+      color: #0f0;
+    }
+    
+    .social-link {
+      display: block;
+      text-align: center;
+      color: #0f0;
+      text-decoration: none;
+      padding: 10px;
+      border: 1px solid #0f0;
+      border-radius: 5px;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    
+    .social-link:hover {
+      background: rgba(0, 255, 0, 0.1);
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+    
+    .social-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 255, 0, 0.2),
+          transparent
+      );
+      transition: 0.5s;
+    }
+    
+    .social-link:hover::before {
+      left: 100%;
+    }
+    
+    .glitch {
+      position: relative;
+      display: inline-block;
+      user-select: none;
+    }
+    
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+      user-select: none;
+    }
+    
+    .glitch::before {
+      color: #0ff;
+      z-index: -1;
+      animation: glitch-effect 3s infinite;
+    }
+    
+    .glitch::after {
+      color: #f0f;
+      z-index: -2;
+      animation: glitch-effect 2s infinite reverse;
+    }
+    
+    @keyframes glitch-effect {
+      0% { transform: translate(0); }
+      20% { transform: translate(-3px, 3px); }
+      40% { transform: translate(-3px, -3px); }
+      60% { transform: translate(3px, 3px); }
+      80% { transform: translate(3px, -3px); }
+      100% { transform: translate(0); }
+    }
+    
+    .scanline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(0, 255, 0, 0.05) 50%,
+          transparent 100%
+      );
+      animation: scan 8s linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+    
+    @keyframes scan {
+      0% { top: -100%; }
+      100% { top: 100%; }
+    }
+    
+    .corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: #0f0;
+      border-style: solid;
+      border-width: 0;
+      user-select: none;
+    }
+    
+    .corner-tl {
+      top: 10px;
+      left: 10px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+    
+    .corner-tr {
+      top: 10px;
+      right: 10px;
+      border-top-width: 2px;
+      border-right-width: 2px;
+    }
+    
+    .corner-bl {
+      bottom: 10px;
+      left: 10px;
+      border-bottom-width: 2px;
+      border-left-width: 2px;
+    }
+    
+    .corner-br {
+      bottom: 10px;
+      right: 10px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
+    
+    .binary-code {
+      position: absolute;
+      color: rgba(0, 255, 0, 0.1);
+      font-size: 10px;
+      animation: binary-scroll 20s linear infinite;
+      z-index: -1;
+      user-select: none;
+      white-space: nowrap;
+    }
+    
+    @keyframes binary-scroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-100%); }
+    }
+  </style>
+</head>
+<body>
+  <video id="video-background" autoplay muted loop playsinline>
+    <source src="op.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="video-overlay"></div>
+  
+  <div class="container">
+    <div class="profile-card">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="scanline"></div>
+      
+      <div class="binary-code" style="top: 0; left: 20px;">1010101 0101010 1010101 0101010</div>
+      <div class="binary-code" style="top: 50px; left: 80px;">1100110 0110011 1100110 0110011</div>
+      <div class="binary-code" style="top: 100px; right: 20px;">1111000 0001111 1111000 0001111</div>
+      
+      <div class="profile-header">
+        <div class="profile-image">MNH</div>
+        <h1 class="glitch" data-text="MNH.SANTOSH">MNH.SANTOSH</h1>
+        <p>AGE: 19</p>
+      </div>
+      
+      <div class="profile-details">
+        <div class="detail-item">Full Stack Developer</div>
+        <div class="detail-item">Cyber Security Enthusiast</div>
+        <div class="detail-item">AI/ML Explorer</div>
+        <div class="detail-item">Open Source Contributor</div>
+      </div>
+      
+      <a href="https://github.com/NIKHIL867-M" target="_blank" class="social-link">
+        GITHUB PROFILE
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // 3D tilt effect on mouse move
+    document.addEventListener('mousemove', function(e) {
+      const card = document.querySelector('.profile-card');
+      if (!card) return;
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+      card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+    
+    document.querySelector('.container').addEventListener('mouseleave', function() {
+      const card = document.querySelector('.profile-card');
+      if (!card) return;
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // Generate random binary codes
+    function addBinaryCode() {
+      const card = document.querySelector('.profile-card');
+      if (!card) return;
+      for (let i = 0; i < 5; i++) {
+        const binary = document.createElement('div');
+        binary.className = 'binary-code';
+        binary.textContent =
+          Math.random().toString(2).substring(2, 20) + ' ' +
+          Math.random().toString(2).substring(2, 20) + ' ' +
+          Math.random().toString(2).substring(2, 20);
+        binary.style.left = Math.random() * 80 + 10 + '%';
+        binary.style.top = Math.random() * 80 + 10 + 'px';
+        binary.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        binary.style.animationDelay = (Math.random() * 5) + 's';
+        card.appendChild(binary);
+      }
+    }
+
+    addBinaryCode();
+
+    // Fix video sizing dynamically (optional improvement for responsiveness)
+    function fixVideoSize() {
+      const video = document.getElementById('video-background');
+      if (!video) return;
+      if (window.innerWidth / window.innerHeight > video.videoWidth / video.videoHeight) {
+        video.style.width = '100%';
+        video.style.height = 'auto';
+      } else {
+        video.style.width = 'auto';
+        video.style.height = '100%';
+      }
+    }
+
+    window.addEventListener('resize', fixVideoSize);
+    window.addEventListener('load', fixVideoSize);
+  </script>
+</body>
+</html>
